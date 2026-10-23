@@ -50,6 +50,8 @@ void setOverrideDuration(uint32_t duration) {
   lightOverrideDuration = duration;
 }
 
+uint32_t getOverrideDuration() { return lightOverrideDuration; }
+
 void updateOverrideTimer() {
   if (millis() - lastLightOverride > lightOverrideDuration) {
     disableOverrideLight();

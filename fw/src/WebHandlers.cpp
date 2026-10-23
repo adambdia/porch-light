@@ -13,9 +13,59 @@ static const bool IS_POST = true;
 
 static AsyncWebServer server(WEB_SERVER_PORT);
 
+String processor(const String &var)
+{
+    if (var == "USE_SUNSET_CHECKED")
+    {
+        return usingSunset() ? "checked" : "";
+    }
+    else if (var == "ON_HOUR_VALUE")
+    {
+        return usingSunset() ? "" : String(getOnHour());
+    }
+    else if (var == "ON_HOUR_DISABLED")
+    {
+        return usingSunset() ? "disabled" : "";
+    }
+    else if (var == "ON_MINUTE_VALUE")
+    {
+        return usingSunset() ? "" : String(getOnMinute());
+    }
+    else if (var == "ON_MINUTE_DISABLED")
+    {
+        return usingSunset() ? "disabled" : "";
+    }
+    else if (var == "USE_SUNRISE_CHECKED")
+    {
+        return usingSunrise() ? "checked" : "";
+    }
+    else if (var == "OFF_HOUR_VALUE")
+    {
+        return usingSunrise() ? "" : String(getOffHour());
+    }
+    else if (var == "OFF_HOUR_DISABLED")
+    {
+        return usingSunrise() ? "disabled" : "";
+    }
+    else if (var == "OFF_MINUTE_VALUE")
+    {
+        return usingSunrise() ? "" : String(getOffMinute());
+    }
+    else if (var == "OFF_MINUTE_DISABLED")
+    {
+        return usingSunrise() ? "disabled" : "";
+    }
+    else if (var == "OVERRIDE_DURATION")
+    {
+        return String(getOverrideDuration() / 1000);
+    }
+
+    return String();
+}
+
 void handleRoot(AsyncWebServerRequest *request)
 {
-    request->send_P(200, "text/html", index_html);
+    request->send(200, "text/html", index_html, processor);
 }
 
 void handleLightOverride(AsyncWebServerRequest *request)

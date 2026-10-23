@@ -33,7 +33,7 @@ extern const char index_html[] PROGMEM =
       border: none;
       border-radius: 8px;
       cursor: pointer;
-      width: 100%;
+      width: 100%%;
       box-sizing: border-box;
       box-shadow: 0 4px 6px rgba(0,0,0,0.1);
       margin-top: 10px;
@@ -105,12 +105,12 @@ extern const char index_html[] PROGMEM =
       <div class="form-group">
         <label>Turn ON Time</label>
         <div class="checkbox-group">
-          <input type="checkbox" id="useSunset" name="useSunset" onchange="toggleInputs()">
+          <input type="checkbox" id="useSunset" name="useSunset" onchange="toggleInputs()" %USE_SUNSET_CHECKED%>
           <label for="useSunset">Use local sunset</label>
         </div>
         <div class="time-inputs">
-          <input type="number" id="tomorrowOnHour" name="tomorrowOnHour" placeholder="HH" min="0" max="23"> :
-          <input type="number" id="tomorrowOnMinute" name="tomorrowOnMinute" placeholder="MM" min="0" max="59">
+          <input type="number" id="tomorrowOnHour" name="tomorrowOnHour" placeholder="HH" min="0" max="23" value="%ON_HOUR_VALUE%" %ON_HOUR_DISABLED%> :
+          <input type="number" id="tomorrowOnMinute" name="tomorrowOnMinute" placeholder="MM" min="0" max="59" value="%ON_MINUTE_VALUE%" %ON_MINUTE_DISABLED%>
         </div>
       </div>
 
@@ -120,12 +120,12 @@ extern const char index_html[] PROGMEM =
       <div class="form-group">
         <label>Turn OFF Time</label>
         <div class="checkbox-group">
-          <input type="checkbox" id="useSunrise" name="useSunrise" onchange="toggleInputs()">
+          <input type="checkbox" id="useSunrise" name="useSunrise" onchange="toggleInputs()" %USE_SUNRISE_CHECKED%>
           <label for="useSunrise">Use local sunrise</label>
         </div>
         <div class="time-inputs">
-          <input type="number" id="tomorrowOffHour" name="tomorrowOffHour" placeholder="HH" min="0" max="23"> :
-          <input type="number" id="tomorrowOffMinute" name="tomorrowOffMinute" placeholder="MM" min="0" max="59">
+          <input type="number" id="tomorrowOffHour" name="tomorrowOffHour" placeholder="HH" min="0" max="23" value="%OFF_HOUR_VALUE%" %OFF_HOUR_DISABLED%> :
+          <input type="number" id="tomorrowOffMinute" name="tomorrowOffMinute" placeholder="MM" min="0" max="59" value="%OFF_MINUTE_VALUE%" %OFF_MINUTE_DISABLED%>
         </div>
       </div>
 
@@ -135,7 +135,7 @@ extern const char index_html[] PROGMEM =
       <div class="form-group">
         <label for="overrideDuration">Override Duration (Seconds)</label>
         <div class="time-inputs">
-          <input type="number" id="overrideDuration" name="overrideDuration" class="wide-input" placeholder="Seconds" value="10" min="1">
+          <input type="number" id="overrideDuration" name="overrideDuration" class="wide-input" placeholder="Seconds" value="%OVERRIDE_DURATION%" min="1">
         </div>
       </div>
 

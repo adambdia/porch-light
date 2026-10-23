@@ -15,6 +15,7 @@ void overrideLight();
 void disableOverrideLight();
 bool getLightOverride();
 void setOverrideDuration(uint32_t duration);
+uint32_t getOverrideDuration();
 
 void loopLight();
 

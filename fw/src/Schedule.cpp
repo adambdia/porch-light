@@ -23,6 +23,13 @@ static time_t syncTime = 0;
 static const uint32_t SCHEDULE_LOOP_INTERVAL = 1000;
 static uint32_t lastRunTime = 0;
 
+bool usingSunrise() { return useSunrise; }
+bool usingSunset() { return useSunset; }
+int getOnHour() { return tomorrowOnHour; }
+int getOnMinute() { return tomorrowOnMinute; }
+int getOffHour() { return tomorrowOffHour; }
+int getOffMinute() { return tomorrowOffMinute; }
+
 // might not set on/off time to follow sunset, this accounts for that
 void updateSchedule() {
   time_t sunrise;
@@ -48,11 +55,15 @@ void updateScheduleFromWeb(struct tm onTime, struct tm offTime,
   useSunrise = form_useSunrise;
   useSunset = form_useSunset;
 
-  tomorrowOnHour = onTime.tm_hour;
-  tomorrowOnMinute = onTime.tm_min;
+  if (!useSunset) {
+    tomorrowOnHour = onTime.tm_hour;
+    tomorrowOnMinute = onTime.tm_min;
+  }
 
-  tomorrowOffHour = offTime.tm_hour;
-  tomorrowOffMinute = offTime.tm_min;
+  if (!useSunrise) {
+    tomorrowOffHour = offTime.tm_hour;
+    tomorrowOffMinute = offTime.tm_min;
+  }
 
   // immediately update schedule, don't wait for next sync time
   updateSchedule();
