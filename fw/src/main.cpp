@@ -20,6 +20,7 @@ void setup() {
 }
 
 void loop() {
+  loopWifi();
   loopWebServer();
   loopSchedule();
   loopButton();

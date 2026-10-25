@@ -4,6 +4,6 @@
 #define APICLIENT_H
 
 void initAPIClient();
-void fetchSunTimes(time_t *sunrise, time_t *sunset);
+bool fetchSunTimes(time_t *sunrise, time_t *sunset);
 
 #endif

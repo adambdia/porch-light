@@ -2,5 +2,6 @@
 #define WIFIMANAGER_H
 
 void initWifi();
+void loopWifi();
 
 #endif

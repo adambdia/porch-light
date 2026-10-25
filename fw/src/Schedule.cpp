@@ -20,6 +20,7 @@ static int tomorrowOnHour = 0;
 static int tomorrowOnMinute = 0;
 
 static time_t syncTime = 0;
+static const time_t SYNC_RETRY_INTERVAL = 5 * 60; // retry failed fetch in 5 min
 static const uint32_t SCHEDULE_LOOP_INTERVAL = 1000;
 static uint32_t lastRunTime = 0;
 
@@ -30,24 +31,34 @@ int getOnMinute() { return tomorrowOnMinute; }
 int getOffHour() { return tomorrowOffHour; }
 int getOffMinute() { return tomorrowOffMinute; }
 
+// sun times shift only a minute or two per day, so when the fetch fails
+// reuse the previous hour:minute for the next occurrence
+static time_t approximateNext(time_t now, time_t previous) {
+  struct tm prev;
+  localtime_r(&previous, &prev);
+  return getNextOccurence(now, prev.tm_hour, prev.tm_min);
+}
+
 // might not set on/off time to follow sunset, this accounts for that
-void updateSchedule() {
+// returns false if sun times were needed but could not be fetched
+bool updateSchedule() {
   time_t sunrise;
   time_t sunset;
   time_t now = time(nullptr); // current time in unix time
-
-  if (useSunset || useSunrise)
-    fetchSunTimes(&sunrise, &sunset);
+  bool needFetch = useSunset || useSunrise;
+  bool fetched = needFetch && fetchSunTimes(&sunrise, &sunset);
 
   if (useSunrise)
-    turnOffTime = sunrise;
+    turnOffTime = fetched ? sunrise : approximateNext(now, turnOffTime);
   else
     turnOffTime = getNextOccurence(now, tomorrowOffHour, tomorrowOffMinute);
 
   if (useSunset)
-    turnOnTime = sunset;
+    turnOnTime = fetched ? sunset : approximateNext(now, turnOnTime);
   else
     turnOnTime = getNextOccurence(now, tomorrowOnHour, tomorrowOnMinute);
+
+  return !needFetch || fetched;
 }
 
 void updateScheduleFromWeb(struct tm onTime, struct tm offTime,
@@ -117,8 +128,10 @@ void loopSchedule() {
   time_t now = time(nullptr); // current time in unix time
 
   if (now > syncTime) {
-    updateSchedule();
-    getNextSyncTime(now);
+    if (updateSchedule())
+      getNextSyncTime(now);
+    else
+      syncTime = now + SYNC_RETRY_INTERVAL;
   }
 
   if (turnOnTime < turnOffTime) {

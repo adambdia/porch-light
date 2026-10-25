@@ -2,6 +2,7 @@
 #include "secrets.h"
 #include <ArduinoJson.h>
 #include <HTTPClient.h>
+#include <WiFi.h>
 #include <WiFiClient.h>
 #include <cstdio>
 #include <cstring>
@@ -17,9 +18,11 @@ void initAPIClient() {
   filter["sunset"] = true;
 }
 
-void fetchSunTimes(time_t *sunrise, time_t *sunset) {
+bool fetchSunTimes(time_t *sunrise, time_t *sunset) {
   if (!sunrise || !sunset) // in case nullptr was passed in
-    return;
+    return false;
+  if (WiFi.status() != WL_CONNECTED) // don't wait on an HTTP timeout
+    return false;
   WiFiClient client;
   HTTPClient http;
   JsonDocument doc;
@@ -34,18 +37,19 @@ void fetchSunTimes(time_t *sunrise, time_t *sunset) {
   if (statusCode != HTTP_OK) // exit if GET was unsuccessful
   {
     http.end();
-    return;
+    return false;
   }
 
   DeserializationError error = deserializeJson(
       doc, http.getStream(), DeserializationOption::Filter(filter));
   if (error) {
     http.end();
-    return;
+    return false;
   }
 
   // use first_light as it makes more sense
   *sunrise = doc["first_light"].as<time_t>();
   *sunset = doc["sunset"].as<time_t>();
   http.end();
+  return true;
 }
