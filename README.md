@@ -9,9 +9,7 @@
 ![Build](https://img.shields.io/badge/build-PlatformIO-F5822A?logo=platformio&logoColor=white)
 ![PCB](https://img.shields.io/badge/PCB-KiCad-314CB0?logo=kicad&logoColor=white)
 
-<img src="docs/images/pcb.png" alt="3D render of the porch light controller PCB" width="640">
-
-<sub>KiCad render. The fuse (F1) and relay (K1) have no 3D models, so only their footprints are shown.</sub>
+<img src="docs/images/pcb.jpg" alt="Assembled porch light controller board with its override button" width="720">
 
 </div>
 
@@ -116,7 +114,7 @@ The AC and DC sides are kept apart, with a design rule enforcing at least 4 mm o
 | K1 | PRY2-3V-450-1A-EF | Relay that switches the light |
 | Q1, R1 | PN2222A, 270 Ω | Relay driver |
 | D1 | 1N4007 | Flyback diode |
-| F1 | 0HAAL1000-02, 2 A slow blow | Fuse for the power supply (not the light) |
+| F1 | 0HAAL1000-02, 1 A slow blow | Fuse for the power supply (not the light) |
 | RV1 | V150LA5P | Surge protection |
 | C1, C2 | 47 µF, 0.1 µF | Decoupling |
 | J1 | TE 1-2834011-3 | Mains terminal block |
