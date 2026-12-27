@@ -150,3 +150,7 @@ docs/   README images
 ## Built with
 
 [ESPAsyncWebServer](https://github.com/ESP32Async/ESPAsyncWebServer) · [ElegantOTA](https://github.com/ayushsharma82/ElegantOTA) · [ArduinoJson](https://github.com/bblanchon/ArduinoJson) · [pioarduino](https://github.com/pioarduino/platform-espressif32) · [Sunrise-Sunset API](https://sunrise-sunset.org/api)
+
+## License
+
+[MIT](LICENSE)
