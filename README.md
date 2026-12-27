@@ -116,10 +116,14 @@ The AC and DC sides are kept apart, with a design rule enforcing at least 4 mm o
 | D1 | 1N4007 | Flyback diode |
 | F1 | 0HAAL1000-02, 1 A slow blow | Fuse for the power supply (not the light) |
 | RV1 | V150LA5P | Surge protection |
-| C1, C2 | 47 µF, 0.1 µF | Decoupling |
+| C1 | 47 µF electrolytic, 4 mm diameter, 1.5 mm pitch | Supply smoothing |
+| C2 | 0.1 µF ceramic, 0603 (1608 metric) | ESP32 decoupling |
 | J1 | TE 1-2834011-3 | Mains terminal block |
 | J2 | 2-pin header | Override button |
 | J3 | 2-pin header | Power jumper, removed for USB |
+
+> [!TIP]
+> If your house has stranded wiring rather than solid core, crimp ferrules onto the wires before putting them in the terminal block (J1). They keep loose strands from splaying out, which could cause a poor connection or a short. Use ferrules that match your wire gauge and fit the terminal.
 
 <details>
 <summary><b>Wiring and pins</b></summary>
