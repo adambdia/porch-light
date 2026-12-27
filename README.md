@@ -21,7 +21,7 @@ My porch light drifts over time, getting out of sync. Probably because it's old.
 - **Custom times.** Either end of the schedule can be a fixed time instead.
 - **Temporary override.** A physical button or the web page turns the light on for a set time (10 minutes by default). Trigger it again to cancel.
 - **Web dashboard** at `http://porchlight.local`, with no app or cloud account.
-- **Updates over WiFi**, from PlatformIO or the browser.
+- **Wireless firmware updates** with [ElegantOTA](https://github.com/ayushsharma82/ElegantOTA), from the browser or straight from PlatformIO.
 - **Handles dropouts.** It reconnects to WiFi by itself, and reuses the last known sun times if a fetch fails.
 
 ## Dashboard
